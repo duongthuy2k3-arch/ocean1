@@ -1,0 +1,376 @@
+:root {
+    /* Futuristic Blue Palette */
+    --color-bg-dark: #050914;
+    --color-primary: #00d2ff;
+    --color-primary-glow: rgba(0, 210, 255, 0.6);
+    --color-accent: #3a86ff;
+    --color-text: #e0fbfc;
+    --color-door: #ff007f;
+    --color-door-glow: rgba(255, 0, 127, 0.7);
+    --font-ui: 'Orbitron', sans-serif;
+    --font-dialogue: 'M PLUS Rounded 1c', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text);
+    overflow: hidden;
+    font-family: var(--font-ui);
+    user-select: none;
+}
+
+/* Particle Canvas */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- Screen 0: Tap to Start --- */
+#screen-tap {
+    background: radial-gradient(circle at center, #0a1128 0%, #000000 100%);
+    cursor: pointer;
+    z-index: 100;
+}
+
+.pulse-anim {
+    text-align: center;
+    animation: pulse 2s infinite alternate;
+}
+
+.pulse-anim h1 {
+    font-size: 4rem;
+    color: var(--color-primary);
+    text-shadow: 0 0 20px var(--color-primary-glow);
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* --- Screen 1: Home --- */
+#screen-home {
+    background: url('bg.png') no-repeat center center/cover;
+}
+#screen-home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000000 0%, transparent 60%);
+    z-index: -1;
+}
+
+.home-content {
+    text-align: center;
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 15vh;
+}
+
+.neon-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 
+        0 0 10px var(--color-primary),
+        0 0 20px var(--color-primary),
+        0 0 40px var(--color-primary),
+        0 0 80px var(--color-accent);
+    margin-bottom: 1rem;
+    animation: textFlicker 3s infinite alternate;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    color: var(--color-primary);
+}
+
+.btn-neon {
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border: 2px solid var(--color-primary);
+    border-radius: 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px var(--color-primary-glow) inset, 0 0 15px var(--color-primary-glow);
+}
+
+.btn-neon:hover {
+    background: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 30px var(--color-primary), 0 0 60px var(--color-accent);
+    transform: translateY(-2px);
+}
+
+/* --- Screen 2: Gadget Selection --- */
+#screen-gadget {
+    background: radial-gradient(circle, #1a2542 0%, #050914 100%);
+}
+
+.neon-subtitle {
+    font-size: 2.5rem;
+    color: var(--color-text);
+    text-shadow: 0 0 15px var(--color-primary-glow);
+    margin-bottom: 3rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.gadget-card {
+    background: rgba(0, 210, 255, 0.05);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+}
+
+.gadget-card:hover {
+    transform: scale(1.1) translateY(-10px);
+    border-color: var(--color-door);
+    box-shadow: 0 0 30px var(--color-door-glow);
+}
+
+.gadget-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+/* --- Screen 3: Transition (Door) --- */
+#screen-transition {
+    background: #000;
+}
+.door-transition {
+    width: 150px;
+    height: 250px;
+    background: url('door.png') center/cover;
+    position: relative;
+    border-radius: 5px;
+    /* Simulate door opening with brightness and scaling */
+    animation: doorOpen 3s ease-in-out forwards;
+}
+.door-transition .light-beam {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    animation: lightBeam 3s ease-in-out forwards;
+}
+
+@keyframes doorOpen {
+    0% { transform: scale(1); filter: brightness(0.5); }
+    50% { transform: scale(1.2); filter: brightness(1); }
+    100% { transform: scale(5); opacity: 0; }
+}
+@keyframes lightBeam {
+    0% { opacity: 0; box-shadow: 0 0 0 white; }
+    80% { opacity: 1; box-shadow: 0 0 100px 50px white; }
+    100% { opacity: 1; }
+}
+
+/* --- Screen 4: Visual Novel --- */
+#screen-story {
+    background: #000;
+    justify-content: flex-end;
+}
+.scene-illustration {
+    position: absolute;
+    inset: 0;
+    background: url('bg.png') no-repeat center center/cover; /* Fallback bg */
+    filter: brightness(0.6) contrast(1.2);
+    z-index: -1;
+    transition: all 0.5s ease;
+}
+
+.shake {
+    animation: shakeAnim 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shakeAnim {
+    10%, 90% { transform: translate3d(-2px, 2px, 0); }
+    20%, 80% { transform: translate3d(4px, -4px, 0); }
+    30%, 50%, 70% { transform: translate3d(-6px, 6px, 0); }
+    40%, 60% { transform: translate3d(6px, -6px, 0); }
+}
+
+/* Character Portrait placeholder */
+.character-area {
+    position: absolute;
+    bottom: 250px; /* Above dialogue */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+.character-area.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.character-portrait {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #3a86ff, #00d2ff);
+    border-radius: 50%;
+    position: relative;
+    border: 4px solid white;
+    box-shadow: 0 0 20px var(--color-primary-glow);
+}
+.character-portrait .eyes {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px 20px 0;
+}
+.character-portrait .eye {
+    width: 15px; height: 15px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+}
+.character-portrait .mouth {
+    width: 30px; height: 10px;
+    background: #000;
+    border-radius: 0 0 15px 15px;
+    margin: 15px auto 0;
+}
+.character-portrait.talking .mouth {
+    animation: talk 0.2s infinite alternate;
+}
+
+@keyframes blink {
+    0%, 96%, 98% { transform: scaleY(1); }
+    97%, 99% { transform: scaleY(0.1); }
+}
+@keyframes talk {
+    0% { height: 5px; }
+    100% { height: 15px; }
+}
+
+/* Dialogue Box */
+.dialogue-box {
+    width: 90%;
+    max-width: 1000px;
+    height: 200px;
+    background: rgba(5, 9, 20, 0.85);
+    border: 2px solid var(--color-primary);
+    border-radius: 10px 10px 0 0;
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    position: relative;
+    font-family: var(--font-dialogue);
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 30px rgba(0, 210, 255, 0.2), 0 -10px 30px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.speaker-name {
+    position: absolute;
+    top: -25px;
+    left: 20px;
+    background: var(--color-primary);
+    color: #000;
+    padding: 5px 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 5px;
+    font-family: var(--font-ui);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.dialogue-text-container {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.dialogue-text {
+    display: inline;
+}
+
+.type-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2em;
+    background: var(--color-primary);
+    vertical-align: middle;
+    animation: blinkCursor 1s infinite;
+}
+
+.click-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    animation: bounceRight 1s infinite alternate;
+    display: none;
+}
+.click-indicator.show { display: block; }
+
+@keyframes blinkCursor {
+    50% { opacity: 0; }
+}
+@keyframes bounceRight {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(10px); }
+}
+
+@keyframes textFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon: Tương Lai Hỗn Loạn</title>
+    <!-- Modern Japanese VN fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Particles (Rain, Snow, Light) -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="game-container">
+        
+        <!-- Screen 0: Tap to Start (Ensures audio can play) -->
+        <section id="screen-tap" class="screen active">
+            <div class="tap-content pulse-anim">
+                <h1 class="glitch" data-text="DORAEMON">도라에몽</h1>
+                <h2>베트남 탐험</h2>
+                <p>시작하려면 클릭하세요</p>
+            </div>
+        </section>
+
+        <!-- Screen 1: Home (Main Menu) -->
+        <section id="screen-home" class="screen">
+            <div class="home-content">
+                <!-- Glowing title -->
+                <h1 class="neon-title">베트남 여행</h1>
+                <p class="subtitle">쌀국수, 반미, 그리고 아름다운 경치</p>
+                <div class="menu-buttons">
+                    <button id="btn-start" class="btn-neon">여행 시작</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Gadget Selection (Item choose) -->
+        <section id="screen-gadget" class="screen">
+            <div class="gadget-overlay"></div>
+            <h2 class="neon-subtitle">도구 선택</h2>
+            <div class="gadgets-container">
+                <div class="gadget-card" data-gadget="door">
+                    <div class="gadget-icon">🚪</div>
+                    <h3>어디로든 문</h3>
+                    <p>원하는 곳으로 바로 이동!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Cinematic Transition (Door Opening) -->
+        <section id="screen-transition" class="screen">
+            <div class="door-transition">
+                <div class="light-beam"></div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Visual Novel Story Mode -->
+        <section id="screen-story" class="screen">
+            <!-- Chapter Illustration -->
+            <div class="scene-illustration" id="scene-bg"></div>
+            
+            <!-- Character Portrait Area -->
+            <div class="character-area">
+                <!-- Using a simple CSS styled robot/doraemon stand-in if no image -->
+                <div class="character-portrait" id="char-dora">
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+            </div>
+
+            <!-- Dialogue Box -->
+            <div class="dialogue-box">
+                <div class="speaker-name" id="speaker-name">시스템</div>
+                <div class="dialogue-text-container">
+                    <p class="dialogue-text" id="dialogue-text"></p>
+                    <span class="type-cursor">|</span>
+                </div>
+                <div class="click-indicator">▶</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Audio Elements (Placeholder SFX, will use synth/html5 basic audio for demo) -->
+    <!-- We will use AudioContext in JS for procedural SFX to avoid needing external files -->
+
+    <script src="script.js"></script>
+</body>
+</html>
